@@ -1,0 +1,1 @@
+{"bin":{"fomo-fees":"./bin/fomo-fees.mjs"},"description":"Fomo trading fee calculator: spot fees with and without referral code CODE10, perps round trip, and owner-paid cashback maths.","engines":{"node":">=18"},"exports":{".":"./fomo-fees.mjs"},"license":"MIT","name":"code10-fee-calculator","type":"module","version":"1.0.0"}
