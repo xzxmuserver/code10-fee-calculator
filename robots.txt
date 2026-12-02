@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xzxmuserver.github.io/code10-fee-calculator/sitemap.xml

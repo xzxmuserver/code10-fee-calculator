@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>code10-fee-calculator: CLI and API docs</title>
+<meta name="description" content="Documentation for the Fomo fee calculator: CLI usage, API examples, sample output, example results, cashback maths and changelog.">
+<link rel="canonical" href="https://xzxmuserver.github.io/code10-fee-calculator/">
+<meta property="og:title" content="code10-fee-calculator: CLI and API docs">
+<meta property="og:description" content="Documentation for the Fomo fee calculator: CLI usage, API examples, sample output, example results, cashback maths and changelog.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xzxmuserver.github.io/code10-fee-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B1F3B'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%2334D399' text-anchor='middle'%3E10%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+
+<style>
+:root{--bg:#F8FAFC;--card:#FFFFFF;--text:#0F172A;--muted:#475569;--navy:#0B1F3B;--mint:#34D399;--emerald:#10B981;--border:#E2E8F0;--radius:.5rem}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Nunito Sans',system-ui,-apple-system,sans-serif;line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:Montserrat,sans-serif;color:var(--navy);line-height:1.25;margin:1.6em 0 .5em}
+h1{font-size:2rem;margin-top:.4em}h2{font-size:1.4rem}h3{font-size:1.15rem}
+p{margin:.6em 0}ul,ol{margin:.6em 0;padding-left:1.4em}li{margin:.3em 0}
+a{color:#0B1F3B;text-decoration:underline;text-underline-offset:2px}
+a:hover{color:#047857}
+code,.mono{font-family:'Roboto Mono',monospace}
+pre{background:var(--navy);color:#E2E8F0;padding:16px;border-radius:var(--radius);overflow-x:auto;font-size:.85rem;line-height:1.5}
+pre code{font-family:'Roboto Mono',monospace}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.95rem}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff;font-family:Montserrat,sans-serif;font-size:.85rem}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 64px}
+header.site{border-bottom:1px solid var(--border);background:var(--card)}
+header.site .wrap{padding-top:14px;padding-bottom:14px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.brand{font-family:Montserrat,sans-serif;font-weight:800;color:var(--navy);text-decoration:none;font-size:1.15rem;margin-right:auto}
+nav a{font-size:.95rem;color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--navy);text-decoration:underline}
+.hero{background:var(--navy);color:#fff;border-radius:var(--radius);padding:28px 24px;margin-top:24px}
+.hero h1{color:#fff;margin-top:0}
+.hero p{color:#CBD5E1}
+.note{background:#ECFDF5;border:1px solid #A7F3D0;border-radius:var(--radius);padding:14px 18px}
+.warn{background:#FFFBEB;border:1px solid #FDE68A;border-radius:var(--radius);padding:14px 18px}
+footer{border-top:1px solid var(--border);margin-top:48px;padding-top:16px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="https://xzxmuserver.github.io/code10-fee-calculator/">code10-fee-calculator</a><nav><a href="https://xzxmuserver.github.io/code10/fee-calculator.html">Interactive calculator</a><a href="https://www.npmjs.com/package/fomo-fee-calculator-code10">npm</a><a href="https://github.com/xzxmuserver/code10-fee-calculator">GitHub</a></nav></div></header>
+<div class="wrap">
+<div class="hero">
+<h1>code10-fee-calculator: docs</h1>
+<p>Fomo trading fee calculator as code: spot fees with and without referral code CODE10, the perps round trip, and the owner-paid cashback maths. No dependencies. Node 18 or newer. Fee bands checked 1 Dec 2026.</p>
+</div>
+
+<h2>Install</h2>
+<pre><code>npm install fomo-fee-calculator-code10</code></pre>
+<p>Or clone the source: <a href="https://github.com/xzxmuserver/code10-fee-calculator">github.com/xzxmuserver/code10-fee-calculator</a>. The package is <a href="https://www.npmjs.com/package/fomo-fee-calculator-code10">fomo-fee-calculator-code10 v1.0.0 on npm</a>. License: MIT.</p>
+
+<h2>CLI</h2>
+<pre><code>node bin/fomo-fees.mjs
+node bin/fomo-fees.mjs --size 500
+node bin/fomo-fees.mjs --size 1000 --trades 200
+node bin/fomo-fees.mjs --size 1000 --chain evm
+node bin/fomo-fees.mjs --size 1000 --perps</code></pre>
+<p>Example output, <code>node bin/fomo-fees.mjs</code> (spot table, per trade):</p>
+<pre><code>Fomo spot fee, solana route, per trade:
+     Trade    No code            CODE10             Saved
+$       10      $0.20              $0.20    $0.00
+$       50      $0.95              $0.95    $0.00
+$      100      $0.95              $0.95    $0.00
+$      200      $1.00   $0.90 or $0.95 *        ?
+$      250      $1.25              $1.13    $0.13
+$    1,000      $5.00              $4.50    $0.50
+$   10,000     $50.00             $45.00    $5.00
+
+* $190-$211 is unresolved. Check a $250 preview in the app: if it
+  shows 0.45%, the $200 fee is $0.90; if it shows the $0.95 floor,
+  the $200 fee is $0.95.
+
+Perps $1,000 round trip: $1.90 with or
+without a code, before funding (0.095% per leg).</code></pre>
+
+<h2>API</h2>
+<pre><code>import { feeWithoutCode, feeWithCode10, perpsRoundTrip, money } from "./fomo-fees.mjs";
+
+feeWithoutCode(1000);   // 5
+feeWithCode10(1000);    // 4.5
+feeWithCode10(200);     // null: the $190-$211 zone is unresolved
+perpsRoundTrip(1000);   // 1.9
+money(4.5);             // "$4.50"</code></pre>
+<p><code>feeWithCode10</code> returns <code>null</code> between $190 and $211, because Fomo does not publish the exact fee in that zone. <code>feeEvm(amount, withCode)</code> covers the other 7 chains: percentage rate with a $0.95 floor. The Python reference, <code>verify_fomo_fees.py</code>, prints the same table and was run to verify these numbers.</p>
+
+<h2>Example results</h2>
+<table>
+<tr><th>Trade</th><th>No code</th><th>CODE10</th><th>Saved</th></tr>
+<tr><td>$10</td><td>$0.20</td><td>$0.20</td><td>$0.00</td></tr>
+<tr><td>$50</td><td>$0.95</td><td>$0.95</td><td>$0.00</td></tr>
+<tr><td>$100</td><td>$0.95</td><td>$0.95</td><td>$0.00</td></tr>
+<tr><td>$200</td><td>$1.00</td><td>$0.90 or $0.95</td><td>?</td></tr>
+<tr><td>$250</td><td>$1.25</td><td>$1.13</td><td>$0.13</td></tr>
+<tr><td>$1,000</td><td>$5.00</td><td>$4.50</td><td>$0.50</td></tr>
+<tr><td>$10,000</td><td>$50.00</td><td>$45.00</td><td>$5.00</td></tr>
+</table>
+<p>Under $190 all codes tie: the discount only applies to the percentage rate. Perps round trip is $1.90 per $1,000 of notional, with or without a code, before funding (0.095% per leg: 0.05% Fomo fee plus 0.045% protocol fee). No perps discount is verified.</p>
+
+<h2>Cashback maths</h2>
+<p>Fomo pays no cashback. Two code owners promise it, paid from their own referral share, on spot trades at the percentage rate only:</p>
+<table>
+<tr><th>Code</th><th>Promised cashback</th><th>Net fee per $1,000 IF paid</th><th>Proof status</th></tr>
+<tr><td>DEAL</td><td>17.5% (raised from 12.5% on 1 Dec 2026)</td><td>$3.71</td><td>Unproven. Payout log page returns 404 (checked 3 Dec 2026).</td></tr>
+<tr><td>JOIN2026</td><td>15%</td><td>$3.83</td><td>Unproven. First round due 1 Dec 2026, no proof; its policy says payout amounts are never published.</td></tr>
+</table>
+<div class="warn"><p><strong>Note on v1.0.0:</strong> the released code still lists DEAL at 12.5% in <code>CASHBACK_RATES</code> and prints $3.94 in the CLI cashback line. That line is stale. Until the next release, pass the current rate explicitly: <code>cashbackNetFee(4.5, 0.175)</code> gives $3.71 for DEAL. The spot fee table above is current and correct.</p></div>
+
+<h2>Data files</h2>
+<ul>
+<li><code>data/fomo-fee-schedule.csv</code>: the fee bands in this doc, with sources and checked dates.</li>
+<li><code>data/fomo-referral-code-registry.csv</code>: the referral codes tracked on referralcode.site, with their promises and proof status.</li>
+<li><code>fomo-fees.mjs</code>: the ESM module. <code>bin/fomo-fees.mjs</code>: the CLI. <code>verify_fomo_fees.py</code>: the Python reference.</li>
+</ul>
+
+<h2>Changelog</h2>
+<ul>
+<li><strong>3 Dec 2026:</strong> docs site published. DEAL cashback corrected to 17.5% ($3.71 per $1,000 IF paid) in these docs. The v1.0.0 code still prints the old 12.5% cashback line; see the note above.</li>
+<li><strong>1 Dec 2026:</strong> fee schedule checked. $190 to $211 zone documented as unresolved. DEAL raised its claim from 12.5% to 17.5% on this date.</li>
+<li><strong>30 Nov 2026:</strong> v1.0.0 published to npm as fomo-fee-calculator-code10.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li>Fomo Help Center #15171268, How referral codes and fee discounts work, updated 10 Nov 2026.</li>
+<li>Fomo Help Center #14436214, Trading fees on fomo, updated 9 Nov 2026.</li>
+<li>Fomo Help Center #15453645, Perps Trading Fees, updated 5 Nov 2026.</li>
+</ul>
+
+<h2>Elsewhere</h2>
+<ul>
+<li><a href="https://xzxmuserver.github.io/code10/fee-calculator.html">Interactive calculator on the CODE10 hub</a></li>
+<li><a href="https://xzxmuserver.github.io/fomo-fee-data/">Open fee data (CSV and JSON)</a></li>
+<li><a href="https://referralcode.site/fomo-cashback-proof/">Cashback proof page at referralcode.site</a></li>
+<li><a href="https://www.npmjs.com/package/fomo-fee-calculator-code10">npm package</a></li>
+</ul>
+
+<footer>
+<p>This project is not affiliated with Fomo. The author earns 25% of the fees from people who sign up with CODE10, paid out of the fee already charged. Checked 3 Dec 2026. License: MIT.</p>
+</footer>
+</div>
+</body>
+</html>
