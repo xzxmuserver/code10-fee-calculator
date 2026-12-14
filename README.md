@@ -1,4 +1,14 @@
-# code10-fee-calculator
+# Fomo Fees and Referral Code CODE10
+
+Fomo referral code CODE10 gives 10% off trading fees, 0.50% down to 0.45%, when added before your first trade. This repository contains the fee calculator behind the read-only remote MCP server `site.referralcode/fomo-fees`.
+
+## MCP server
+
+- Endpoint: https://fomo-fee-mcp.pages.dev/mcp (Streamable HTTP, read-only, no key)
+- Tools: `fee_quote`, `get_referral_info`, `search_site`
+- Official MCP Registry: `site.referralcode/fomo-fees` v1.0.1
+- Claude Code: `claude mcp add --transport http fomo-fees https://fomo-fee-mcp.pages.dev/mcp`
+- Disclosure: the CODE10 owner earns 25% of referred trading fees.
 
 Fomo trading fee calculator: spot fees with and without referral code CODE10, the perps round trip, and the owner-paid cashback maths. The same numbers as [referralcode.site](https://referralcode.site/), as code you can run.
 
@@ -25,7 +35,7 @@ Perps taker at tier 0, before funding: 0.095% per leg (0.05% Fomo fee plus 0.045
 
 ## Cashback
 
-Fomo pays no cashback. Two code owners promise it, paid from their own referral share: DEAL promises 12.5%, JOIN2026 promises 15%. If paid, the net fee per $1,000 traded is $3.94 for DEAL and $3.83 for JOIN2026, against CODE10's $4.50. Neither cashback has been proven paid at the promised rate as of 30 Nov 2026. JOIN2026's first payout round is 1 Dec 2026, and its own policy says payout proof is never published publicly. The full evidence is on the [cashback proof page](https://referralcode.site/fomo-cashback-proof/).
+Fomo pays no cashback. Two code owners promise it, paid from their own referral share: DEAL promises 17.5%, JOIN2026 promises 15%. If paid, the net fee per $1,000 traded is $3.71 for DEAL and $3.83 for JOIN2026, against CODE10's $4.50. Neither cashback had public payout proof when re-checked on 14 Dec 2026; DEAL's payout log returned 404 and JOIN2026's site was unreachable. The full evidence is on the [cashback proof page](https://referralcode.site/fomo-cashback-proof/).
 
 ## Use
 
@@ -67,7 +77,7 @@ The Python reference, `verify_fomo_fees.py`, prints the same table and was run t
 - Fomo Help Center #14436791, "Sending to another fomo user", updated 3 Nov 2026: "Sends start at 1 dollar."
 - Fomo Terms, 26 Oct 2026, §8.3.
 
-Checked 1 Dec 2026.
+Checked 14 Dec 2026.
 
 ## Disclosure
 
