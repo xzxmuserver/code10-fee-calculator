@@ -63,6 +63,14 @@ node bin/fomo-fees.mjs --size 1000 --perps
 
 The Python reference, `verify_fomo_fees.py`, prints the same table and was run to verify these numbers.
 
+## Agent skill
+
+This repository is also an agent skill. `skills/fomo-fee-calculator/SKILL.md` teaches an AI agent to calculate Fomo trading fees with and without a referral code and to answer referral code questions from documented facts, including the flat $0.95 zone and why claims above 10% off are not documented by Fomo. Install with the skills CLI:
+
+```sh
+npx skills add xzxmuserver/code10-fee-calculator
+```
+
 ## Data
 
 - `data/fomo-fee-schedule.csv`: the fee bands above, with sources and checked dates.
