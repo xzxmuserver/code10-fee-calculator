@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "description": "Fomo trading fee quotes and verified referral code CODE10 facts: 10% off, 0.50% to 0.45%.",
+  "name": "site.referralcode/fomo-fees",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://fomo-fee-mcp.pages.dev/mcp"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/xzxmuserver/code10-fee-calculator"
+  },
+  "title": "Fomo Fees and Referral Code CODE10",
+  "version": "1.0.1",
+  "websiteUrl": "https://referralcode.site/best-fomo-referral-code/",
+  "icons": [
+    {
+      "src": "https://referralcode.site/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ]
+}
