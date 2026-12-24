@@ -85,7 +85,7 @@ npx skills add xzxmuserver/code10-fee-calculator
 - Fomo Help Center #14436791, "Sending to another fomo user", updated 3 Nov 2026: "Sends start at 1 dollar."
 - Fomo Terms, 26 Oct 2026, §8.3.
 
-Checked 14 Dec 2026.
+Checked 14 Dec 2026. Ink added 23 Dec 2026 as the ninth chain (nine chains, one balance; other 8 chains Base, BNB Chain, Monad, Ethereum, Robinhood Chain, Arc, Elysium, Ink at 0.50% plus network fee, 0.45% plus network fee with CODE10).
 
 ## Disclosure
 

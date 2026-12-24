@@ -90,7 +90,7 @@ feeWithCode10(1000);    // 4.5
 feeWithCode10(200);     // null: the $190-$211 zone is unresolved
 perpsRoundTrip(1000);   // 1.9
 money(4.5);             // "$4.50"</code></pre>
-<p><code>feeWithCode10</code> returns <code>null</code> between $190 and $211, because Fomo does not publish the exact fee in that zone. <code>feeEvm(amount, withCode)</code> covers the other 7 chains: percentage rate with a $0.95 floor. The Python reference, <code>verify_fomo_fees.py</code>, prints the same table and was run to verify these numbers.</p>
+<p><code>feeWithCode10</code> returns <code>null</code> between $190 and $211, because Fomo does not publish the exact fee in that zone. <code>feeEvm(amount, withCode)</code> covers the other 8 chains (Base, BNB Chain, Monad, Ethereum, Robinhood Chain, Arc, Elysium and Ink; nine chains in total with Solana, one balance): percentage rate with a $0.95 floor, plus network fee. Ink was added 23 Dec 2026. The Python reference, <code>verify_fomo_fees.py</code>, prints the same table and was run to verify these numbers.</p>
 
 <h2>Example results</h2>
 <table>
@@ -123,6 +123,7 @@ money(4.5);             // "$4.50"</code></pre>
 
 <h2>Changelog</h2>
 <ul>
+<li><strong>23 Dec 2026:</strong> Ink added as the ninth chain (app 1.113 or later). The other-chains fee is unchanged: 0.50% plus network fee, 0.45% plus network fee with CODE10.</li>
 <li><strong>3 Dec 2026:</strong> docs site published. DEAL cashback corrected to 17.5% ($3.71 per $1,000 IF paid) in these docs. The v1.0.0 code still prints the old 12.5% cashback line; see the note above.</li>
 <li><strong>1 Dec 2026:</strong> fee schedule checked. $190 to $211 zone documented as unresolved. DEAL raised its claim from 12.5% to 17.5% on this date.</li>
 <li><strong>30 Nov 2026:</strong> v1.0.0 published to npm as fomo-fee-calculator-code10.</li>
