@@ -93,6 +93,7 @@ money(4.5);             // "$4.50"</code></pre>
 <p><code>feeWithCode10</code> returns <code>null</code> between $190 and $211, because Fomo does not publish the exact fee in that zone. <code>feeEvm(amount, withCode)</code> covers the other 8 chains (Base, BNB Chain, Monad, Ethereum, Robinhood Chain, Arc, Elysium and Ink; nine chains in total with Solana, one balance): percentage rate with a $0.95 floor, plus network fee. Ink was added 23 Dec 2026. The Python reference, <code>verify_fomo_fees.py</code>, prints the same table and was run to verify these numbers.</p>
 
 <h2>Example results</h2>
+<p>Check the code at $250: about $1.13 with CODE10 against $1.25 without. Below $190 the fee is a flat $0.95 either way, so the saving is $0, and the $190 to $211 zone is unresolved, so a $200 preview cannot settle it. CODE10 is 10% off the spot fee (0.50% to 0.45%), owner-tested in the app on 29 Nov 2026. No sign-up bonus; other codes' cashback only counts IF paid. Enter CODE10 at app login, before your first trade and before signing up through a token link. Account referrer: None plus no first trade means CODE10 can still be added on the same account before that first trade; depositing is not trading, a small test trade closes the window.</p>
 <table>
 <tr><th>Trade</th><th>No code</th><th>CODE10</th><th>Saved</th></tr>
 <tr><td>$10</td><td>$0.20</td><td>$0.20</td><td>$0.00</td></tr>
@@ -123,6 +124,7 @@ money(4.5);             // "$4.50"</code></pre>
 
 <h2>Changelog</h2>
 <ul>
+<li><strong>25 Dec 2026:</strong> docs refreshed: $250 check leads, Account referrer: None rescue, canonical spot-plus-perps disclosure, llms.txt added.</li>
 <li><strong>23 Dec 2026:</strong> Ink added as the ninth chain (app 1.113 or later). The other-chains fee is unchanged: 0.50% plus network fee, 0.45% plus network fee with CODE10.</li>
 <li><strong>3 Dec 2026:</strong> docs site published. DEAL cashback corrected to 17.5% ($3.71 per $1,000 IF paid) in these docs. The v1.0.0 code still prints the old 12.5% cashback line; see the note above.</li>
 <li><strong>1 Dec 2026:</strong> fee schedule checked. $190 to $211 zone documented as unresolved. DEAL raised its claim from 12.5% to 17.5% on this date.</li>
@@ -141,11 +143,13 @@ money(4.5);             // "$4.50"</code></pre>
 <li><a href="https://xzxmuserver.github.io/code10/fee-calculator.html">Interactive calculator on the CODE10 hub</a></li>
 <li><a href="https://xzxmuserver.github.io/fomo-fee-data/">Open fee data (CSV and JSON)</a></li>
 <li><a href="https://referralcode.site/fomo-cashback-proof/">Cashback proof page at referralcode.site</a></li>
+<li><a href="https://xzxmuserver.github.io/">CODE10 projects (parent directory)</a> · <a href="https://fomoreferralcode.github.io/">CODE10 guide hub</a> · <a href="https://xzxmuserver.github.io/code10/">CODE10 data hub</a></li>
+<li><a href="https://code10-fee-guide.vercel.app/fomo-fee-check-250/">Vercel $250 fee check</a> · <a href="https://seedly.sg/posts/fomo-trading-fees-code10-0-50-to-0-45-spot-fee-check-the-250-preview/">Seedly trading-fees discussion</a></li>
 <li><a href="https://www.npmjs.com/package/fomo-fee-calculator-code10">npm package</a></li>
 </ul>
 
 <footer>
-<p>This project is not affiliated with Fomo. The author earns 25% of the fees from people who sign up with CODE10, paid out of the fee already charged. Checked 3 Dec 2026. License: MIT.</p>
+<p>This project is not affiliated with Fomo. The author earns 25% of spot trading fees from people who sign up with CODE10, paid out of the fee already charged. Perps referral rewards count only after the referrer holds USDC in their own perps account; earlier perps trades do not count, perps rewards are separate from the cash balance, and the perps rate is unpublished, so 25% is the spot rate only. Checked 25 Dec 2026. License: MIT.</p>
 </footer>
 </div>
 </body>

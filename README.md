@@ -8,7 +8,7 @@ Fomo referral code CODE10 gives 10% off trading fees, 0.50% down to 0.45%, when 
 - Tools: `fee_quote`, `get_referral_info`, `search_site`
 - Official MCP Registry: `site.referralcode/fomo-fees` v1.0.1
 - Claude Code: `claude mcp add --transport http fomo-fees https://fomo-fee-mcp.pages.dev/mcp`
-- Disclosure: the CODE10 owner earns 25% of referred trading fees.
+- Disclosure: the CODE10 owner earns 25% of referred spot trading fees. Perps referral rewards count only after the referrer holds USDC in their own perps account; earlier perps trades do not count, perps rewards are separate from the cash balance, and the perps rate is unpublished, so 25% is the spot rate only.
 
 Fomo trading fee calculator: spot fees with and without referral code CODE10, the perps round trip, and the owner-paid cashback maths. The same numbers as [referralcode.site](https://referralcode.site/), as code you can run.
 
@@ -21,7 +21,9 @@ Solana lowest-fee route, from Fomo Help Center #14436214:
 | Under $5 | $0.10 | $0.10 |
 | $5 to $47.50 | 2% | 2% |
 | $47.50 to $189.99 | $0.95 | $0.95 |
-| $190 and above | 0.50% | 0.45% |
+| $190 to $211 | 0.50% | unresolved ($0.90 or $0.95 at $200) |
+| $250 (check here) | $1.25 | about $1.13 |
+| Above $211 | 0.50% | 0.45% |
 
 CODE10 gives 10% off the percentage rate only, 0.50% to 0.45% (Help Center #15171268). It does not change the under-$190 schedule, the 0.05% rate on select majors, or network fees.
 
@@ -85,11 +87,33 @@ npx skills add xzxmuserver/code10-fee-calculator
 - Fomo Help Center #14436791, "Sending to another fomo user", updated 3 Nov 2026: "Sends start at 1 dollar."
 - Fomo Terms, 26 Oct 2026, §8.3.
 
-Checked 14 Dec 2026. Ink added 23 Dec 2026 as the ninth chain (nine chains, one balance; other 8 chains Base, BNB Chain, Monad, Ethereum, Robinhood Chain, Arc, Elysium, Ink at 0.50% plus network fee, 0.45% plus network fee with CODE10).
+Checked 25 Dec 2026. Ink added 23 Dec 2026 as the ninth chain (nine chains, one balance: Solana, Base, BNB Chain, Monad, Ethereum, Robinhood Chain, Arc, Elysium and Ink; the other 8 chains trade at 0.50% plus network fee, 0.45% plus network fee with CODE10). CODE10 was owner-tested in the app on 29 Nov 2026. No sign-up bonus; enter the code at app login before your first trade and before any token-link signup. Account referrer: None plus no first trade can still add CODE10 on the same account.
+
+## Elsewhere
+
+- [CODE10 projects, parent directory](https://xzxmuserver.github.io/)
+- [CODE10 guide hub](https://fomoreferralcode.github.io/)
+- [CODE10 data hub](https://xzxmuserver.github.io/code10/)
+- [Fomo sign-up bonus: no welcome bonus, check the 10% fee discount at $250](https://seedly.sg/posts/fomo-sign-up-bonus-code10-no-welcome-bonus-check-the-10-fee-discount-at-250/)
+- [Fomo invite code, promo code and discount code for 10% off trading fees](https://seedly.sg/posts/fomo-invite-code-code10-promo-and-discount-code-for-10-off-trading-fees/)
+- [Fomo app download in Singapore: official app, eligibility and the $250 fee check](https://seedly.sg/posts/fomo-app-download-singapore-code10-official-app-eligibility-and-250-fee-check/)
+- [Fomo creator rewards: use the code first, then your own username link](https://seedly.sg/posts/fomo-creator-rewards-code10-use-the-code-first-then-your-own-username-link/)
+- [Fomo trading fees: 0.50% to 0.45% spot fee, check the $250 preview](https://seedly.sg/posts/fomo-trading-fees-code10-0-50-to-0-45-spot-fee-check-the-250-preview/)
+- [Fomo referral code not working: Account referrer: None, first trade and the $250 check](https://seedly.sg/posts/fomo-referral-code-not-working-code10-account-referrer-none-first-trade-250-check/)
+- [Fomo coupon code 2027: working 10% off spot fees, no bonus promise](https://seedly.sg/posts/fomo-coupon-code-2027-code10-working-10-off-spot-fees-no-bonus-promise/)
+- [CODE10 fee guide on Vercel](https://code10-fee-guide.vercel.app/)
+- [Best Fomo referral code (Vercel)](https://code10-fee-guide.vercel.app/best-fomo-referral-code/)
+- [Fomo coupon code 2027 (Vercel)](https://code10-fee-guide.vercel.app/fomo-coupon-code-2027/)
+- [How to enter a Fomo referral code (Vercel)](https://code10-fee-guide.vercel.app/how-to-enter-fomo-referral-code/)
+- [Fomo fee check at $250 (Vercel)](https://code10-fee-guide.vercel.app/fomo-fee-check-250/)
+- [CODE10 on Instagram (@fomoreferralcode)](https://www.instagram.com/fomoreferralcode/)
+- [CODE10 on Threads (@fomoreferralcode)](https://www.threads.com/@fomoreferralcode)
+- [Fomo Referral Code CODE10 podcast on Spotify](https://open.spotify.com/show/7MklHoM6JKxGmZm3PFTEMN)
+- [Fomo Referral Code CODE10 podcast RSS](https://anchor.fm/s/11aff2b64/podcast/rss)
 
 ## Disclosure
 
-This site promotes CODE10, and the author earns 25% of the fees from people who sign up with CODE10, paid from the fee itself at no extra cost to the user. Use CODE10 through [fomo.family/r/CODE10](https://fomo.family/r/CODE10) before your first trade.
+This site promotes CODE10, and the author earns 25% of spot trading fees from people who sign up with CODE10, paid from the fee itself at no extra cost to the user. Perps referral rewards count only after the referrer holds USDC in their own perps account; earlier perps trades do not count, perps rewards are separate from the cash balance, and the perps rate is unpublished, so 25% is the spot rate only. Use CODE10 through [fomo.family/r/CODE10](https://fomo.family/r/CODE10) before your first trade.
 
 ## License
 
